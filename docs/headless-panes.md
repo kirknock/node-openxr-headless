@@ -49,8 +49,8 @@ npm install -D typescript@5.9 @types/node@24 tsx
 ```
 
 To send the PC's keyboard and mouse to the panes as well, also install
-`@kirknock/node-openxr-inputs` (see section 9). The panes themselves
-don't need it.
+`@kirknock/node-openxr-inputs@^0.3.9` and `@kirknock/node-openxr-inputs-layouts@^0.3.9`
+(see section 9). The panes themselves don't need them.
 
 `tsconfig.json`:
 
@@ -77,13 +77,12 @@ Everything you need is exported from the package's main entry,
 `@kirknock/node-openxr-headless`. The settings sections that go with it are
 `@kirknock/node-openxr-headless/config/headless-browser-config.js` and
 `…/config/inputs-config.js`; they import nothing, so a config module can load
-them before the platform. For the PC's keyboard and mouse (section 9), copy
-`src/inputs/` from xr-headless-browser-app, and install
-`@kirknock/node-openxr-inputs-layouts` (the keyboard layout switchers `src/inputs/` makes).
+them before the platform. The PC's keyboard and mouse (section 9) are in
+`@kirknock/node-openxr-headless/hw-inputs/index.js`, which the main entry doesn't
+load.
 
 ```
 src/
-  inputs/     (copied, optional: the PC's keyboard and mouse)
   main.ts     the Node entry point: the OpenXR platform, then the app
   app.ts      the scene, WebXR and the panes
 ```
@@ -175,7 +174,7 @@ export async function startApp(canvas: Canvas): Promise<{ shutdown(): Promise<vo
   - **`keyboardLayout`** (optional): the keyboard layout, as a
     `KeyboardLayoutSource` (its `layout` and a `"state"` event for each
     change). The host keeps it in `focus.layout` for every pane, with or
-    without `physicalInput`. xr-headless-browser-app's `LayoutSwitcherSource` makes one
+    without `physicalInput`. `LayoutSwitcherSource` (from `…/hw-inputs/index.js`) makes one
     from a `@kirknock/node-openxr-inputs-layouts` layout switcher.
   - **`onLayoutRequest`** (optional): called when a virtual keyboard page
     asks for a layout (`sendLayout` in its `cdpChannel.ts`). Pass it on to
@@ -314,12 +313,12 @@ await host[Symbol.asyncDispose]();   // every pane, the PC input, then Chrome
 
 ## 9. Optional: the PC's keyboard and mouse
 
-xr-headless-browser-app's `src/inputs/` reads the keyboards and mice with `@kirknock/node-openxr-inputs`
+`@kirknock/node-openxr-headless/hw-inputs/index.js` reads the keyboards and mice with `@kirknock/node-openxr-inputs`
 and turns their evdev events into the neutral events the panes take
 (`PhysicalInputSource`: keys by DOM code, CDP mouse buttons, wheel detents).
 
 ```ts
-import { openPhysicalInput } from "./inputs/index.js";
+import { openPhysicalInput } from "@kirknock/node-openxr-headless/hw-inputs/index.js";
 
 // Reads /dev/input: needs permission (see node-openxr-inputs' README); null if it can't.
 const input = await openPhysicalInput({ grab: false });

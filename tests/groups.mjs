@@ -5,6 +5,9 @@ export const GROUPS = {
     "tests/headless/pane-message-pure.ts",
     "tests/input/physical-input-router-pure.ts",
     "tests/input/virtual-keyboard-message-pure.ts",
+    "tests/input/keyboard-layout-pure.ts",
+    "tests/hw-inputs/input-ownership-pure.ts",
     "tests/kbd/keyboard-layouts-pure.ts",
+    "tests/kbd/keyboard-switcher-factory-pure.ts",
   ],
 };

@@ -2,7 +2,7 @@
  * A PC keyboard and mouse, as the headless panes see them: keys by their DOM
  * `code` (the physical key, whatever the layout), mouse buttons by CDP's names,
  * motion in raw counts and the wheel in detents. Whatever reads the devices
- * turns its own events into these (xr-headless-browser-app does it for node-openxr-inputs).
+ * turns its own events into these (hw-inputs/EvdevInputSource does it for node-openxr-inputs).
  * A test can pass a plain EventEmitter that emits them.
  */
 import type { PressableButton } from "../mouse/MouseController.js";

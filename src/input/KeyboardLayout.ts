@@ -1,8 +1,8 @@
 /**
  * The keyboard layout the panes assume, as a source of its own: it is a
  * setting of the desktop (or of the application), not something the PC's
- * keyboard devices send, so it arrives the same with or without them. An app
- * makes one from the application's layout switcher; PaneHost follows it into
+ * keyboard devices send, so it arrives the same with or without them. hw-inputs/'
+ * LayoutSwitcherSource makes one from the application's layout switcher; PaneHost follows it into
  * InputFocus.layout.
  */
 import { logger } from "@kirknock/node-openxr-core/log.js";

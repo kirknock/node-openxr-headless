@@ -17,6 +17,12 @@ keyboard or from a virtual keyboard page, which this package also ships.
   - `config/headless-browser-config.js` and `config/inputs-config.js`: an app's
     `"headlessBrowser"` and `"inputs"` settings sections. They import nothing.
   - `keyboard-page.js`: serves the prebuilt keyboard page with Express
+  - `hw-inputs/index.js`: the PC's real keyboards and mice, not loaded by the main entry:
+    - `openPhysicalInput` opens them through `@kirknock/node-openxr-inputs`, with `DeviceFilter` for the ones to skip
+    - `EvdevInputSource` turns their evdev events into `PhysicalInputSource` events
+    - `InputOwnership` says whether the panes or the other programs have them, and grabs them
+    - `createKeyboardSwitcher` makes a settings file's keyboard switcher (`@kirknock/node-openxr-inputs-layouts`)
+    - `LayoutSwitcherSource` gives that switcher's layout to the panes
 - `web/` (browser), built to `dist/web` and `dist/keyboard-page`:
   - `web/keyboard.js`: the virtual keyboard page as a React component, and its channel to the app
   - `web/pane-channel.js`: what any page can tell its pane (ready, close, hide, show)
@@ -33,6 +39,7 @@ npm install @kirknock/node-openxr-headless @kirknock/node-openxr-core@^0.3.9 @ba
 The peers are shared with the `@kirknock/node-openxr-*` platform packages.
 The optional peers are needed only by the parts that use them:
 - `express`, for `keyboard-page.js`
+- `@kirknock/node-openxr-inputs` and `@kirknock/node-openxr-inputs-layouts`, for `hw-inputs/`
 - `react`, `react-dom` and `react-simple-keyboard`, for `web/keyboard.js`
 
 ## Panes
@@ -126,7 +133,7 @@ and `onKeyboardSettings` from `web/keyboard.js`.
 npm ci
 npm run build          # dist/ (Node), dist/web (components), dist/keyboard-page (the prebuilt page)
 npm run lint && npm run typecheck
-npm run test:pure      # pane messages, input routing, virtual keyboard messages, the keyboard layouts
+npm run test:pure      # pane messages, input routing, virtual keyboard messages, input ownership, keyboard switchers, the keyboard layouts
 npm run test:browser   # headless Chrome: pane messages, and the built keyboard page (after build)
 npm run web:dev        # the keyboard page from Vite with hot reload, on http://localhost:5174/keyboard/
 npm run kbd:layouts    # regenerate web/src/keyboard/xkb-layouts.json from the desktop's XKB data

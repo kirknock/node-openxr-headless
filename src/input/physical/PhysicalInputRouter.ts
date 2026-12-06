@@ -1,6 +1,6 @@
 /**
- * Sends a PC keyboard and mouse (a PhysicalInputSource, such as an app's
- * adapter of node-openxr-inputs) to the pages of one headless browser:
+ * Sends a PC keyboard and mouse (a PhysicalInputSource, such as hw-inputs/' EvdevInputSource,
+ * which adapts node-openxr-inputs) to the pages of one headless browser:
  *
  *   key    -> focus.keyboard (a trigger press or left click on a page that takes keyboard input),
  *             and every page in focus.keyObservers (the virtual keyboard page), focused or not
@@ -36,7 +36,7 @@ export interface PhysicalInputRouterOptions {
   onInterrupt?: () => void;
 }
 
-const log = logger("inputs");
+const log = logger("hw-inputs");
 
 export class PhysicalInputRouter implements Disposable {
   /** Keys (by DOM code) and buttons held, and the page each went to. */

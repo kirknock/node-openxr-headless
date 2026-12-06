@@ -25,17 +25,17 @@ import { followKeyboardLayout, type KeyboardLayoutSource, type KeyboardSettings 
 
 export interface PaneHostOptions {
   launch?: LaunchOptions;
-  /** A PC keyboard and mouse, sent to the focused panes (an app adapts node-openxr-inputs' devices, e.g. xr-headless-browser-app's src/inputs). */
+  /** A PC keyboard and mouse, sent to the focused panes (hw-inputs/' openPhysicalInput adapts node-openxr-inputs' devices). */
   physicalInput?: PhysicalInputSource;
   /**
-   * Who has the PC's keyboard and mouse (an app's own, e.g. xr-headless-browser-app's InputOwnership): while other programs have
+   * Who has the PC's keyboard and mouse (hw-inputs/' InputOwnership, or the app's own): while other programs have
    * them the panes ignore physicalInput, and a page taking the keyboard focus (a trigger press on
    * a page that takes keyboard input) takes them back.
    */
   physicalInputOwner?: PhysicalInputOwner;
   /** Called for Ctrl+C on the PC's keyboard (see PhysicalInputRouterOptions). */
   onInterrupt?: () => void;
-  /** The keyboard layout, kept in focus.layout for every pane and shown by virtual keyboard pages; with or without physicalInput (an app's own, e.g. xr-headless-browser-app's LayoutSwitcherSource). */
+  /** The keyboard layout, kept in focus.layout for every pane and shown by virtual keyboard pages; with or without physicalInput (hw-inputs/' LayoutSwitcherSource, or the app's own). */
   keyboardLayout?: KeyboardLayoutSource;
   /** What virtual keyboard pages are told when they ask for their settings (PageViewOptions.keyboardSettings). */
   keyboardSettings?: KeyboardSettings;

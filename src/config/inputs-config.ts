@@ -14,7 +14,7 @@
  * the choices (exact case), an invalid regular expression or an empty layout name is an error.
  */
 
-/** The keyboard switchers the settings file can name (the app picks the implementation). */
+/** The keyboard switchers the settings file can name (hw-inputs/keyboardSwitcher.ts makes them). */
 export const KEYBOARD_SWITCHERS = ["X11", "dummy", "gnome", "kdeplasma", "sway", "hyprland"] as const;
 export type KeyboardSwitcherName = (typeof KEYBOARD_SWITCHERS)[number];
 

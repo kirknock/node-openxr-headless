@@ -1,6 +1,6 @@
 {
   "name": "@kirknock/node-openxr-headless",
-  "version": "0.3.7",
+  "version": "0.3.8",
   "type": "module",
   "description": "Web pages as panes in a Node.js OpenXR scene: headless Chrome (Puppeteer) screencast onto Babylon.js panes, clicked and dragged by controller lasers, typed into from the PC's keyboard or a virtual keyboard page, and that keyboard page itself (prebuilt, or as a React component).",
   "license": "MIT",
@@ -72,6 +72,8 @@
   "peerDependencies": {
     "@babylonjs/core": "9.33.2",
     "@kirknock/node-openxr-core": "^0.3.9",
+    "@kirknock/node-openxr-inputs": "^0.3.9",
+    "@kirknock/node-openxr-inputs-layouts": "^0.3.9",
     "@napi-rs/canvas": "1.0.11",
     "express": "^5.3.0",
     "react": "^19.3.1",
@@ -79,6 +81,12 @@
     "react-simple-keyboard": "^3.8.295"
   },
   "peerDependenciesMeta": {
+    "@kirknock/node-openxr-inputs": {
+      "optional": true
+    },
+    "@kirknock/node-openxr-inputs-layouts": {
+      "optional": true
+    },
     "express": {
       "optional": true
     },
@@ -95,6 +103,7 @@
   "devDependencies": {
     "@babylonjs/core": "9.33.2",
     "@kirknock/node-openxr-core": "^0.3.9",
+    "@kirknock/node-openxr-inputs": "^0.3.9",
     "@kirknock/node-openxr-inputs-layouts": "^0.3.9",
     "@napi-rs/canvas": "1.0.11",
     "@types/express": "^5.0.6",

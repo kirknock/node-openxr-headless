@@ -1,8 +1,8 @@
 /**
  * Who has the PC's keyboard and mouse: these panes, or the other programs
  * (the desktop, and through it WayVR's screens or its own apps). The panes
- * only show and switch it; the app keeps it (xr-headless-browser-app
- * does it for node-openxr-inputs: InputOwnership), grabbing the devices while the panes have them.
+ * only show and switch it; hw-inputs/' InputOwnership keeps it for
+ * node-openxr-inputs, grabbing the devices while the panes have them.
  *
  *   exclusive  the panes have them, grabbed: nothing else sees them
  *   waiting    the panes want them grabbed, but keys are still held or another program holds a grab

@@ -1,6 +1,6 @@
 {
   "name": "@kirknock/node-openxr-headless",
-  "version": "0.3.8",
+  "version": "0.3.9",
   "type": "module",
   "description": "Web pages as panes in a Node.js OpenXR scene: headless Chrome (Puppeteer) screencast onto Babylon.js panes, clicked and dragged by controller lasers, typed into from the PC's keyboard or a virtual keyboard page, and that keyboard page itself (prebuilt, or as a React component).",
   "license": "MIT",

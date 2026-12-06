@@ -1,0 +1,126 @@
+/* The keyboard, then the layout buttons and the status under it. */
+.keyboard-page {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* The layouts offered (KeyboardPage's activeLayouts), in a row. */
+.keyboard-layouts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px;
+}
+
+/* One layout: like a key; the selected one pressed. */
+.keyboard-layout {
+  height: 40px;
+  min-width: 64px;
+  padding: 0 14px;
+  border: none;
+  border-bottom: 1px solid #b5b5b5;
+  border-radius: 5px;
+  background: white;
+  box-shadow: 0 0 3px -1px rgba(0, 0, 0, 0.3);
+  font-family: sans-serif;
+  font-size: 18px;
+  color: black;
+  cursor: pointer;
+}
+
+.keyboard-layout[aria-pressed='true'] {
+  background: #2563eb;
+  border-bottom-color: #1e40af;
+  color: white;
+}
+
+/* The layout the keys show (KeyboardPage's layout), at the row's right end. */
+.keyboard-status {
+  margin-left: auto;
+  padding: 0 8px;
+  font-family: sans-serif;
+  font-size: 18px;
+  color: #333;
+}
+
+.keyboard {
+  display: flex;
+  min-width: 1000px;
+  background: #ececec;
+  border-radius: 5px;
+}
+
+.keyboard .hg-theme-default {
+  background: none;
+}
+
+/* A Shift held on the PC: the same look as the library's highlight of a PC key. */
+.keyboard .hg-button.keyboard-held {
+  background: #dadce4;
+  color: black;
+}
+
+.keyboard-main {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Gap between the function row and the rows below it. */
+.keyboard-main .hg-row:first-child,
+.keyboard-control .hg-row:first-child {
+  margin-bottom: 10px;
+}
+
+.keyboard-navigation {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.keyboard-numeric {
+  display: flex;
+  align-items: flex-end;
+}
+
+.keyboard .keyboard-control,
+.keyboard .keyboard-arrows,
+.keyboard .keyboard-numpad,
+.keyboard .keyboard-numpad-end {
+  width: auto;
+}
+
+.keyboard-arrows .hg-row {
+  justify-content: center;
+}
+
+.keyboard .keyboard-control .hg-button,
+.keyboard .keyboard-arrows .hg-button,
+.keyboard .keyboard-numpad .hg-button,
+.keyboard .keyboard-numpad-end .hg-button {
+  flex-grow: 0;
+  width: 50px;
+}
+
+.keyboard .keyboard-numpad .hg-button.hg-button-numpad0 {
+  width: 105px;
+}
+
+.keyboard .keyboard-numpad-end {
+  padding-left: 0;
+}
+
+.keyboard .keyboard-main .hg-button-space {
+  flex-grow: 8;
+}
+
+@media (hover: hover) {
+  .keyboard .hg-theme-default .hg-button:hover {
+    background: #cfe3ff;
+  }
+}
+
+.keyboard .hg-theme-default .hg-button.hg-activeButton {
+  background: #2f6fed;
+  color: #fff;
+}

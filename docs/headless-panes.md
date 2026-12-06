@@ -44,7 +44,7 @@ PaneHost              one per app: Chrome, the keyboard focus, the PC's keyboard
 npm install @babylonjs/core@9.33.2 @babylonjs/loaders@9.33.2 \
   @kirknock/node-openxr-core@0.3.9 @kirknock/node-openxr-webgl@0.3.9 \
   @kirknock/node-openxr-babylonjs@0.3.9 @napi-rs/canvas@1.0.11 \
-  @kirknock/node-openxr-headless@0.3.7
+  @kirknock/node-openxr-headless@0.3.9
 npm install -D typescript@5.9 @types/node@24 tsx
 ```
 
